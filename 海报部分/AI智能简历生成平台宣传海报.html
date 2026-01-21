@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Generator Poster</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'AlimamaShuHeiTi-Bold';
+            src: url('https://assets-persist.lovart.ai/agent-static-assets/AlimamaShuHeiTi-Bold.otf');
+        }
+        @font-face {
+            font-family: 'MiSans-Regular';
+            src: url('https://assets-persist.lovart.ai/agent-static-assets/MiSans-Regular.ttf');
+        }
+        @font-face {
+            font-family: 'MiSans-Medium';
+            src: url('https://assets-persist.lovart.ai/agent-static-assets/MiSans-Medium.ttf');
+        }
+        @font-face {
+            font-family: 'MiSans-Bold';
+            src: url('https://assets-persist.lovart.ai/agent-static-assets/MiSans-Bold.ttf');
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 848px;
+            height: 1264px;
+            overflow: hidden;
+            background-color: #0a0a0a;
+            font-family: 'MiSans-Regular', sans-serif;
+            position: relative;
+        }
+
+        /* Background */
+        .bg-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://a.lovart.ai/artifacts/agent/Dsi2Mjbvvwcjl7sb.png');
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 80px;
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .title {
+            font-family: 'AlimamaShuHeiTi-Bold', sans-serif;
+            font-size: 72px;
+            color: #ffffff;
+            letter-spacing: 4px;
+            margin-bottom: 16px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            background: linear-gradient(180deg, #FFFFFF 0%, #E0E0E0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-family: 'MiSans-Regular', sans-serif;
+            font-size: 18px;
+            color: #B0B0B0;
+            letter-spacing: 1px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(4px);
+            display: inline-block;
+        }
+
+        .highlight {
+            color: #fff;
+            font-family: 'MiSans-Medium';
+        }
+
+        /* Browser Mockup Section */
+        .browser-mockup {
+            width: 760px;
+            height: 720px;
+            background: rgba(18, 18, 20, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+
+        .browser-header {
+            height: 40px;
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background: #FF5F56; }
+        .dot-yellow { background: #FFBD2E; }
+        .dot-green { background: #27C93F; }
+
+        .browser-address {
+            margin-left: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            height: 24px;
+            border-radius: 4px;
+            flex: 1;
+            margin-right: 20px;
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            color: #666;
+            font-size: 10px;
+            font-family: monospace;
+        }
+
+        .browser-body {
+            flex: 1;
+            display: flex;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 200px;
+            background: rgba(255, 255, 255, 0.02);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 24px 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-item {
+            padding: 12px 24px;
+            color: #888;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .nav-item.active {
+            color: #fff;
+            background: linear-gradient(90deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 100%);
+            border-left: 3px solid #fff;
+        }
+
+        .nav-item i {
+            font-size: 16px;
+        }
+
+        .nav-group-title {
+            padding: 0 24px;
+            margin-top: 24px;
+            margin-bottom: 12px;
+            font-size: 10px;
+            text-transform: uppercase;
+            color: #555;
+            letter-spacing: 1px;
+        }
+
+        /* Main Editor Area */
+        .editor-area {
+            flex: 1;
+            background: #1a1a1a;
+            position: relative;
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            overflow: hidden;
+        }
+
+        /* Paper Resume */
+        .resume-paper {
+            width: 100%;
+            height: 150%; /* Extended to simulate scroll */
+            background: #fff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            padding: 40px;
+            transform: scale(0.9);
+            transform-origin: top center;
+            position: relative;
+        }
+
+        .resume-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 20px;
+        }
+
+        .resume-name {
+            font-family: 'MiSans-Bold';
+            font-size: 32px;
+            color: #000;
+            margin-bottom: 8px;
+        }
+
+        .resume-contact {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .resume-photo {
+            width: 80px;
+            height: 100px;
+            background: #eee;
+            border: 1px solid #ddd;
+        }
+
+        .resume-section {
+            margin-bottom: 25px;
+        }
+
+        .resume-sec-title {
+            font-family: 'MiSans-Bold';
+            font-size: 16px;
+            color: #000;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .resume-sec-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e0e0e0;
+        }
+
+        .resume-item {
+            margin-bottom: 15px;
+        }
+
+        .resume-item-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+            font-size: 14px;
+            font-family: 'MiSans-Medium';
+            color: #333;
+        }
+
+        .resume-item-desc {
+            font-size: 12px;
+            color: #555;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        .skeleton-line {
+            height: 8px;
+            background: #f0f0f0;
+            margin-bottom: 6px;
+            border-radius: 2px;
+        }
+
+        .w-100 { width: 100%; }
+        .w-80 { width: 80%; }
+        .w-60 { width: 60%; }
+        .w-40 { width: 40%; }
+
+        /* Floating UI Elements over Editor */
+        .floating-toolbar {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #2a2a2a;
+            border: 1px solid #444;
+            border-radius: 8px;
+            padding: 8px;
+            display: flex;
+            gap: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .tool-btn {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .tool-btn:hover { background: #333; color: #fff; }
+        .tool-btn.active { color: #4facfe; background: rgba(79, 172, 254, 0.1); }
+
+        /* Cursor */
+        .cursor {
+            position: absolute;
+            top: 180px;
+            left: 55%;
+            width: 14px;
+            height: 14px;
+            background: rgba(79, 172, 254, 0.3);
+            border: 2px solid #4facfe;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #4facfe;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            width: 760px;
+            margin-bottom: 40px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 20px 10px;
+            text-align: center;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .feature-icon {
+            font-size: 24px;
+            color: #fff;
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 4px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .feature-text {
+            color: #ccc;
+            font-size: 14px;
+            font-family: 'MiSans-Medium';
+            line-height: 1.4;
+        }
+
+        .feature-sub {
+            font-size: 12px;
+            color: #666;
+            margin-top: -4px;
+        }
+
+        /* Flow Diagram */
+        .flow-diagram {
+            width: 760px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 40px;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.03) 50%, rgba(255,255,255,0) 100%);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .flow-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+        }
+
+        .flow-dot {
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            z-index: 2;
+        }
+
+        .flow-label {
+            color: #999;
+            font-size: 12px;
+            font-family: 'MiSans-Medium';
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .flow-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0.1) 100%);
+            margin: 0 10px;
+            margin-bottom: 20px; /* Align with dots */
+        }
+
+        /* Badge */
+        .badge {
+            position: absolute;
+            bottom: 40px;
+            right: 44px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(79, 172, 254, 0.3);
+            border-radius: 20px;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(8px);
+        }
+
+        .badge-icon {
+            color: #4facfe;
+            font-size: 14px;
+        }
+
+        .badge-text {
+            color: #fff;
+            font-size: 12px;
+            font-family: 'MiSans-Medium';
+            opacity: 0.9;
+        }
+        
+        /* Grid Texture Overlay on UI */
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+            z-index: 100;
+            mix-blend-mode: overlay;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-layer"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1 class="title">AI赋能，简历进化</h1>
+            <div class="subtitle">
+                <span class="highlight">DeepSeek AI</span> 深度优化 · 本地隐私存储 · 多语言简历生成
+            </div>
+        </div>
+
+        <!-- Browser UI Mockup -->
+        <div class="browser-mockup">
+            <div class="browser-header">
+                <div class="dot dot-red"></div>
+                <div class="dot dot-yellow"></div>
+                <div class="dot dot-green"></div>
+                <div class="browser-address">
+                    <i class="ri-lock-fill" style="margin-right: 6px; font-size: 12px;"></i>
+                    local://resume-generator.ai/edit
+                </div>
+            </div>
+            <div class="browser-body">
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <div class="nav-item active">
+                        <i class="ri-user-smile-line"></i> 基本信息
+                    </div>
+                    <div class="nav-item">
+                        <i class="ri-briefcase-line"></i> 工作经历
+                    </div>
+                    <div class="nav-item">
+                        <i class="ri-code-s-slash-line"></i> 项目经验
+                    </div>
+                    <div class="nav-item">
+                        <i class="ri-graduation-cap-line"></i> 教育背景
+                    </div>
+                    
+                    <div class="nav-group-title">AI Assistant</div>
+                    <div class="nav-item" style="color: #4facfe;">
+                        <i class="ri-magic-line"></i> 一键润色
+                    </div>
+                    <div class="nav-item" style="color: #4facfe;">
+                        <i class="ri-translate-2"></i> 翻译成英文
+                    </div>
+                </div>
+
+                <!-- Editor -->
+                <div class="editor-area">
+                    <div class="grid-overlay"></div>
+                    <div class="floating-toolbar">
+                        <div class="tool-btn active"><i class="ri-file-edit-line"></i></div>
+                        <div class="tool-btn"><i class="ri-layout-masonry-line"></i></div>
+                        <div class="tool-btn"><i class="ri-palette-line"></i></div>
+                        <div class="tool-btn"><i class="ri-download-cloud-2-line"></i></div>
+                    </div>
+
+                    <div class="resume-paper">
+                        <div class="resume-header">
+                            <div>
+                                <div class="resume-name">Alex Chen</div>
+                                <div class="resume-contact">Product Manager | 5 Years Experience</div>
+                                <div class="resume-contact"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5d3c313825733e3538331d38253c302d3138733e3230">[email&#160;protected]</a> | +86 138 0000 0000</div>
+                            </div>
+                            <div class="resume-photo"></div>
+                        </div>
+
+                        <div class="resume-section">
+                            <div class="resume-sec-title">Work Experience</div>
+                            <div class="resume-item">
+                                <div class="resume-item-header">
+                                    <span>Senior Product Manager</span>
+                                    <span>2021 - Present</span>
+                                </div>
+                                <div class="resume-item-desc">
+                                    Led the development of the core AI engine, improving user retention by 40%. Collaborated with cross-functional teams to launch 3 major versions.
+                                </div>
+                            </div>
+                            <div class="resume-item">
+                                <div class="resume-item-header">
+                                    <span>Product Specialist</span>
+                                    <span>2019 - 2021</span>
+                                </div>
+                                <div class="resume-item-desc">
+                                    Managed the product roadmap for the mobile application. Conducted user research and analyzing market trends to inform product strategy.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="resume-section">
+                            <div class="resume-sec-title">Education</div>
+                            <div class="resume-item">
+                                <div class="resume-item-header">
+                                    <span>Master of Computer Science</span>
+                                    <span>2017 - 2019</span>
+                                </div>
+                                <div class="skeleton-line w-80"></div>
+                            </div>
+                        </div>
+
+                        <!-- Pulse effect simulating AI working -->
+                        <div class="cursor"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="ri-shield-check-line"></i>
+                </div>
+                <div class="feature-text">Local-Only Privacy<div class="feature-sub">本地隐私存储</div></div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="ri-flashlight-fill"></i>
+                </div>
+                <div class="feature-text">One-Click Optimization<div class="feature-sub">AI 深度优化</div></div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="ri-global-line"></i>
+                </div>
+                <div class="feature-text">Multi-language<div class="feature-sub">中英多语言</div></div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="ri-eye-line"></i>
+                </div>
+                <div class="feature-text">WYSIWYG Editor<div class="feature-sub">所见即所得</div></div>
+            </div>
+        </div>
+
+        <!-- Flow Diagram -->
+        <div class="flow-diagram">
+            <div class="flow-step">
+                <div class="flow-dot"></div>
+                <div class="flow-label">Paste/Import</div>
+            </div>
+            <div class="flow-line"></div>
+            <div class="flow-step">
+                <div class="flow-dot" style="background: #4facfe; box-shadow: 0 0 15px #4facfe;"></div>
+                <div class="flow-label" style="color: #fff;">AI Parse</div>
+            </div>
+            <div class="flow-line"></div>
+            <div class="flow-step">
+                <div class="flow-dot"></div>
+                <div class="flow-label">Highlights</div>
+            </div>
+            <div class="flow-line"></div>
+            <div class="flow-step">
+                <div class="flow-dot"></div>
+                <div class="flow-label">Preview</div>
+            </div>
+            <div class="flow-line"></div>
+            <div class="flow-step">
+                <div class="flow-dot"></div>
+                <div class="flow-label">Export PDF</div>
+            </div>
+        </div>
+
+        <!-- Badge -->
+        <div class="badge">
+            <i class="ri-cloud-off-line badge-icon"></i>
+            <span class="badge-text">No Cloud Upload · 100% In-Browser</span>
+        </div>
+    </div>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
+</html>
